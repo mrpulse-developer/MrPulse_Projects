@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+<!-- AOS CSS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+  /* 🌟 Theme Variables */
+  :root {
+    --bg-light: #f9fbfd;
+    --text-light: #1e1e1e;
+    --accent: #0d6efd;
+    --accent-light: #58a6ff;
+  }
+
+  /* 🔃 Base Reset */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; width: 100%; overflow-x: hidden; font-family: 'Roboto', sans-serif; }
+
+  body {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  /* Container */
+  .coming-soon-container {
+    max-width: 600px;
+    padding: 2rem 3rem;
+    background: rgba(13,110,253,0.08); /* subtle theme accent */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  /* Heading */
+  .coming-soon-container h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+
+  /* Paragraph */
+  .coming-soon-container p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+
+  /* Notify Button */
+  .notify-btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .notify-btn:hover {
+    background: var(--accent-light);
+    transform: translateY(-3px);
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .coming-soon-container h1 { font-size: 2.2rem; }
+    .coming-soon-container p { font-size: 1rem; }
+    .notify-btn { padding: 0.6rem 1.5rem; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="coming-soon-container">
+    <h1 data-aos="fade-down" data-aos-duration="1200">Coming Soon</h1>
+    <p data-aos="fade-up" data-aos-duration="1400" data-aos-delay="200">
+      We’re working hard to bring you something amazing. Stay tuned!
+    </p>
+    <!-- <a href="mailto:info@example.com" class="notify-btn" data-aos="zoom-in" data-aos-duration="1600" data-aos-delay="400">
+      Notify Me
+    </a> -->
+  </div>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true, // animate only once when scrolling
+      easing: 'ease-out-cubic',
+      duration: 1200,
+    });
+  </script>
+</body>
+</html>

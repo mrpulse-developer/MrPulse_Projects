@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>State — Dynamic Template</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{--accent:#ff5722;--muted:#666;--card:#fff;--bg:#fafafa}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#222}
+    .wrap{max-width:1100px;margin:28px auto;padding:0 16px}
+    .top{display:flex;gap:16px;align-items:center}
+    .hero{display:flex;gap:18px;padding:18px;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(10,10,10,0.04)}
+    .hero img{width:260px;height:160px;object-fit:cover;border-radius:8px}
+    .hero .title{flex:1}
+    .title h1{margin:0 0 6px;font-size:1.6rem}
+    .title p{margin:0;color:var(--muted)}
+
+    /* tabs */
+    .tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+    .tab-btn{padding:8px 14px;border-radius:8px;border:1px solid #eee;background:#fff;cursor:pointer}
+    .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+    /* lists */
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .list-card{background:var(--card);padding:12px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.04)}
+    .list-card h4{margin:0 0 6px}
+    .small{color:var(--muted);font-size:0.95rem}
+
+    /* full places list */
+    .places-wrap{margin-top:14px;background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+    .places-controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+    .places-controls input{flex:1;padding:10px;border:1px solid #eee;border-radius:8px}
+    .place-item{padding:8px;border-bottom:1px solid #f1f1f1;display:flex;justify-content:space-between;gap:12px}
+    .place-item:last-child{border-bottom:0}
+    .load-more{display:block;margin:14px auto;padding:10px 16px;border-radius:8px;background:var(--accent);color:#fff;border:0;cursor:pointer}
+
+    /* responsive */
+    @media(max-width:880px){.grid{grid-template-columns:1fr}.hero{flex-direction:column}.hero img{width:100%;height:220px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="content">
+      <!-- injected by JS -->
+      <div class="hero" id="hero">
+        <img id="heroImg" src="" alt="">
+        <div class="title">
+          <h1 id="stateName">Loading…</h1>
+          <p id="stateOverview"></p>
+          <div style="margin-top:10px">
+            <a id="backAll" class="tab-btn" href="all-states.html"><i class="fas fa-arrow-left"></i> Back to all states</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="sections">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="festivals">Top Festivals</button>
+        <button class="tab-btn" data-tab="places_top">Top Places (Top 10)</button>
+        <button class="tab-btn" data-tab="places_all">All Places</button>
+      </div>
+
+      <div id="tabContent">
+        <!-- Overview -->
+        <div data-panel="overview">
+          <div class="grid" id="overviewGrid">
+            <!-- example cards -->
+          </div>
+        </div>
+
+        <!-- Festivals -->
+        <div data-panel="festivals" style="display:none">
+          <div id="festivalsList" class="grid"></div>
+        </div>
+
+        <!-- Top Places -->
+        <div data-panel="places_top" style="display:none">
+          <div id="topPlacesList" class="grid"></div>
+        </div>
+
+        <!-- All Places -->
+        <div data-panel="places_all" style="display:none">
+          <div class="places-wrap">
+            <div class="places-controls">
+              <input id="placeSearch" placeholder="Search places in this state (e.g. 'beach', 'temple')" />
+              <select id="sortSelect" title="Sort">
+                <option value="alpha">A → Z</option>
+                <option value="default">Default</option>
+              </select>
+            </div>
+
+            <div id="placesContainer"></div>
+            <button id="loadMoreBtn" class="load-more">Load more</button>
+            <div id="placesEmpty" style="display:none;padding:20px;color:var(--muted);text-align:center">No places found.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  // Helper: read id param
+  const params = new URLSearchParams(location.search);
+  const id = (params.get('id') || '').toLowerCase();
+
+  // Elements
+  const stateNameEl = document.getElementById('stateName');
+  const heroImg = document.getElementById('heroImg');
+  const stateOverviewEl = document.getElementById('stateOverview');
+  const overviewGrid = document.getElementById('overviewGrid');
+  const festivalsList = document.getElementById('festivalsList');
+  const topPlacesList = document.getElementById('topPlacesList');
+  const placesContainer = document.getElementById('placesContainer');
+  const placeSearch = document.getElementById('placeSearch');
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  const placesEmpty = document.getElementById('placesEmpty');
+  const sortSelect = document.getElementById('sortSelect');
+
+  let stateData = null;
+  let allPlaces = [];
+  let page = 0;
+  const PAGE_SIZE = 40; // how many to show per "load more"
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('[data-panel]').forEach(p=>p.style.display = (p.getAttribute('data-panel')===tab ? '' : 'none'));
+    });
+  });
+
+  // Fetch states.json and render selected state
+  fetch('state.json')
+    .then(r => r.json())
+    .then(list => {
+      const found = list.find(s => (s.id || s.name || '').toString().toLowerCase() === id);
+      if(!found){
+        stateNameEl.textContent = 'State not found';
+        stateOverviewEl.textContent = 'No data for: ' + id;
+        heroImg.src = 'https://via.placeholder.com/520x320?text=No+Image';
+        return;
+      }
+      stateData = found;
+      renderState(found);
+    })
+    .catch(err => {
+      console.error(err);
+      stateNameEl.textContent = 'Error loading data';
+      stateOverviewEl.textContent = 'Could not load states.json. Use a local server if fetch fails.';
+    });
+
+  function renderState(s){
+    stateNameEl.textContent = s.name;
+    stateOverviewEl.textContent = s.overview || '';
+    heroImg.src = s.image || `https://via.placeholder.com/520x320?text=${encodeURIComponent(s.name)}`;
+
+    // Overview grid can show quick stats / top items
+    overviewGrid.innerHTML = '';
+    const introCard = el('div','list-card', `<h4>About ${s.name}</h4><p class="small">${s.overview || ''}</p>`);
+    const statsCard = el('div','list-card', `<h4>Type</h4><p class="small">${s.type || 'State'}</p>`);
+    const countsCard = el('div','list-card', `<h4>Counts</h4><p class="small">Top festivals: ${(s.top_festivals||[]).length} | Top places (top10): ${(s.top_places||[]).length} | All places: ${(s.places||[]).length}</p>`);
+    overviewGrid.appendChild(introCard);
+    overviewGrid.appendChild(statsCard);
+    overviewGrid.appendChild(countsCard);
+
+    // Festivals
+    festivalsList.innerHTML = '';
+    (s.top_festivals || []).forEach(f=>{
+      const html = `<h4>${escapeHtml(f.name)}</h4><p class="small">${escapeHtml(f.short||'')}</p>`;
+      festivalsList.appendChild(el('div','list-card',html));
+    });
+
+    // Top places (top 10)
+    topPlacesList.innerHTML = '';
+    (s.top_places || []).forEach(p=>{
+      const html = `<h4>${escapeHtml(p.name)}</h4><p class="small">${escapeHtml(p.short||'')}</p>`;
+      topPlacesList.appendChild(el('div','list-card',html));
+    });
+
+    // All places handling
+    allPlaces = (s.places || []).map(x => (typeof x === 'string' ? {name:x} : x));
+    page = 0;
+    placesContainer.innerHTML = '';
+    applyPlacesFilter();
+
+    // Search + sort events
+    placeSearch.addEventListener('input', debounce(()=>{ page=0; placesContainer.innerHTML=''; applyPlacesFilter(); }, 250));
+    sortSelect.addEventListener('change', ()=>{ page=0; placesContainer.innerHTML=''; applyPlacesFilter(); });
+
+    loadMoreBtn.addEventListener('click', ()=>{
+      page++;
+      renderPlacesPage();
+    });
+  }
+
+  function applyPlacesFilter(){
+    const q = (placeSearch.value || '').trim().toLowerCase();
+    let list = allPlaces.slice();
+    // filter by q
+    if(q) list = list.filter(p => (p.name||'').toLowerCase().includes(q) || (p.short||'').toLowerCase().includes(q));
+    // sort
+    const sort = sortSelect.value;
+    if(sort === 'alpha') list.sort((a,b)=> (a.name||'').localeCompare(b.name||''));
+    // save filtered list in closure
+    filteredPlaces = list;
+    page = 0;
+    placesContainer.innerHTML = '';
+    renderPlacesPage();
+  }
+
+  let filteredPlaces = [];
+
+  function renderPlacesPage(){
+    if(!filteredPlaces) filteredPlaces = allPlaces.slice();
+    const start = page * PAGE_SIZE;
+    const slice = filteredPlaces.slice(start, start+PAGE_SIZE);
+    if(slice.length === 0 && page === 0){
+      placesEmpty.style.display = 'block';
+      loadMoreBtn.style.display = 'none';
+      return;
+    } else {
+      placesEmpty.style.display = 'none';
+      loadMoreBtn.style.display = ( (start+PAGE_SIZE) < filteredPlaces.length ) ? 'block' : 'none';
+    }
+    slice.forEach(pl => {
+      const short = pl.short ? `<div class="small">${escapeHtml(pl.short)}</div>` : '';
+      const row = el('div','place-item', `<div><strong>${escapeHtml(pl.name)}</strong>${short}</div><div class="small">${escapeHtml(pl.region||'')}</div>`);
+      placesContainer.appendChild(row);
+    });
+  }
+
+  // small helpers
+  function el(tag, cls, inner){ const d = document.createElement(tag); if(cls) d.className = cls; d.innerHTML = inner||''; return d; }
+  function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function debounce(fn,t){ let h; return (...a)=>{ clearTimeout(h); h = setTimeout(()=>fn(...a), t); }; }
+
+</script>
+</body>
+</html>

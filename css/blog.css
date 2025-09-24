@@ -1,0 +1,352 @@
+/* --------------------------
+   Root Variables
+--------------------------- */
+:root {
+  --color-background: #fefefe;
+  --color-surface: #ffffff;
+  --color-primary: #ff5722;
+  --color-primary-hover: #e64a19;
+
+  --color-text: #333333;
+  --color-heading: #111111;
+
+  --color-border: #e0e0e0;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+
+  --header-bg: #ffffff;
+  --subnav-bg: #fafafa;
+  --header-text: #333333;
+  --header-link-hover: var(--color-primary);
+}
+
+/* --------------------------
+   Global Styles
+--------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+html {
+  scroll-behavior: smooth;
+  transition: all 0.3s ease;
+}
+/* --------------------------
+   Header (Main Navbar)
+--------------------------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  background: var(--header-bg);
+  box-shadow: 0 2px 8px var(--color-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.site-header .logo img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.site-header .logo img:hover {
+  transform: scale(1.05);
+}
+
+/* --------------------------
+   Search Bar
+--------------------------- */
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50px;
+  padding: 4px 14px;
+  margin-left: 20px;
+  box-shadow: 0 2px 6px var(--color-shadow);
+  width: 480px;
+  transition: all 0.3s ease;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: transparent;
+  padding: 8px 40px 8px 10px;
+}
+
+.search-bar i {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.search-bar i:hover {
+  color: var(--color-primary-hover);
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 6px var(--color-shadow);
+}
+
+/* --------------------------
+   Main Navigation
+--------------------------- */
+.main-nav ul {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.main-nav a {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--header-text);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--header-link-hover);
+  border-bottom-color: var(--header-link-hover);
+}
+
+.main-nav li {
+  position: relative;
+}
+
+/* Dropdown Menus */
+.main-nav .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--color-surface);
+  box-shadow: 0 4px 10px var(--color-shadow);
+  border-radius: 6px;
+  min-width: 190px;
+  z-index: 99;
+  overflow: hidden;
+}
+
+.main-nav li:hover > .dropdown {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.dropdown li a {
+  display: block;
+  padding: 10px 15px;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.dropdown li a:hover {
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+/* --------------------------
+   Sub Navbar
+--------------------------- */
+.sub-navbar {
+  background: var(--subnav-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 10px 40px;
+  position: sticky;
+  top: 64px; /* adjust with header height */
+  z-index: 900;
+  transition: transform 0.3s ease;
+}
+
+.sub-navbar ul {
+  display: flex;
+  gap: 50px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sub-navbar a {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--header-text);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.sub-navbar a:hover {
+  color: var(--color-primary-hover);
+  border-bottom-color: var(--color-primary-hover);
+}
+
+/* Sub-navbar dropdowns */
+.sub-navbar .dropdown-parent {
+  position: relative;
+}
+
+.sub-navbar .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--color-surface);
+  box-shadow: 0 4px 10px var(--color-shadow);
+  border-radius: 6px;
+  min-width: 170px;
+  z-index: 98;
+}
+
+.sub-navbar .dropdown-parent:hover > .dropdown-menu,
+.sub-navbar .dropdown-menu.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.sub-navbar .dropdown-menu li a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.sub-navbar .dropdown-menu li a:hover {
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+/* Hide on scroll down */
+.sub-navbar.hidden {
+  transform: translateY(-100%);
+}
+
+/* --------------------------
+   Hamburger (Mobile)
+--------------------------- */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--header-text);
+}
+
+/* --------------------------
+   Responsive
+--------------------------- */
+@media (max-width: 992px) {
+  .search-bar {
+    width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Search bar hidden in mobile */
+  .search-bar {
+    width: 100%;
+    margin: 10px 0;
+    display: none;
+  }
+
+  /* Main Nav mobile */
+  .main-nav {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background: var(--header-bg);
+    box-shadow: 0 4px 12px var(--color-shadow);
+  }
+
+  .main-nav.active {
+    max-height: 1000px;
+    padding: 20px 0;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .main-nav li:hover > .dropdown {
+    display: none;
+  }
+
+  .main-nav li.active > .dropdown {
+    display: block;
+  }
+
+  .dropdown {
+    position: static;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .dropdown li a {
+    padding-left: 30px;
+  }
+
+  .site-header {
+    padding: 10px 20px;
+  }
+
+  /* Sub Nav mobile */
+  .sub-navbar {
+    padding: 10px 20px;
+  }
+
+  .sub-navbar ul {
+    gap: 20px;
+  }
+}
+
+/* --------------------------
+   Animations
+--------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

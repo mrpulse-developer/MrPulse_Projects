@@ -1,0 +1,290 @@
+[
+    {
+        "image": "images/andhra-pradesh.jpg",
+        "name": "Andhra Pradesh",
+        "page": "states/andhra-pradesh.html",
+        "short": "Coastal state with Tirupati temple, Araku valley and rugged Eastern Ghats.",
+        "slug": "andhra-pradesh",
+        "type": "state"
+    },
+    {
+        "image": "images/arunachal-pradesh.jpg",
+        "name": "Arunachal Pradesh",
+        "page": "states/arunachal-pradesh.html",
+        "short": "Mountainous state, pristine valleys, Tawang monastery and rich tribal culture.",
+        "slug": "arunachal-pradesh",
+        "type": "state"
+    },
+    {
+        "image": "images/assam.jpg",
+        "name": "Assam",
+        "page": "states/assam.html",
+        "short": "Tea gardens, Kaziranga National Park (one-horned rhino) and Brahmaputra river.",
+        "slug": "assam",
+        "type": "state"
+    },
+    {
+        "image": "images/bihar.jpg",
+        "name": "Bihar",
+        "page": "states/bihar.html",
+        "short": "Land of ancient learning — Nalanda, Bodh Gaya and rich cultural history.",
+        "slug": "bihar",
+        "type": "state"
+    },
+    {
+        "image": "images/chhattisgarh.jpg",
+        "name": "Chhattisgarh",
+        "page": "states/chhattisgarh.html",
+        "short": "Waterfalls, tribal heritage and national parks like Indravati.",
+        "slug": "chhattisgarh",
+        "type": "state"
+    },
+    {
+        "image": "images/goa.jpg",
+        "name": "Goa",
+        "page": "states/goa.html",
+        "short": "Beaches, Portuguese heritage, nightlife and vibrant Carnival celebrations.",
+        "slug": "goa",
+        "type": "state"
+    },
+    {
+        "image": "images/gujarat.jpg",
+        "name": "Gujarat",
+        "page": "states/gujarat.html",
+        "short": "Rann of Kutch, Somnath, Gir National Park and lively Navratri garba.",
+        "slug": "gujarat",
+        "type": "state"
+    },
+    {
+        "image": "images/haryana.jpg",
+        "name": "Haryana",
+        "page": "states/haryana.html",
+        "short": "Historic sites near Delhi, rural tourism and Surajkund crafts fair.",
+        "slug": "haryana",
+        "type": "state"
+    },
+    {
+        "image": "images/himachal-pradesh.jpg",
+        "name": "Himachal Pradesh",
+        "page": "states/himachal-pradesh.html",
+        "short": "Hill stations (Manali, Shimla), trekking and snow-capped mountains.",
+        "slug": "himachal-pradesh",
+        "type": "state"
+    },
+    {
+        "image": "images/jharkhand.jpg",
+        "name": "Jharkhand",
+        "page": "states/jharkhand.html",
+        "short": "Forests, waterfalls and tribal culture — Ranchi & Netarhat landscapes.",
+        "slug": "jharkhand",
+        "type": "state"
+    },
+    {
+        "image": "images/karnataka.jpg",
+        "name": "Karnataka",
+        "page": "states/karnataka.html",
+        "short": "Bengaluru tech hub, Hampi ruins, Coorg hills and coastal Mangalore.",
+        "slug": "karnataka",
+        "type": "state"
+    },
+    {
+        "image": "images/kerala.jpg",
+        "name": "Kerala",
+        "page": "states/kerala.html",
+        "short": "Backwaters of Alleppey, spices, houseboats, and Onam festivities.",
+        "slug": "kerala",
+        "type": "state"
+    },
+    {
+        "image": "images/madhya-pradesh.jpg",
+        "name": "Madhya Pradesh",
+        "page": "states/madhya-pradesh.html",
+        "short": "Khajuraho, Sanchi stupas, wildlife at Kanha & Bandhavgarh national parks.",
+        "slug": "madhya-pradesh",
+        "type": "state"
+    },
+    {
+        "image": "images/maharashtra.jpg",
+        "name": "Maharashtra",
+        "page": "states/maharashtra.html",
+        "short": "Mumbai skyline, Ajanta & Ellora caves, and Ganesh Chaturthi celebrations.",
+        "slug": "maharashtra",
+        "type": "state"
+    },
+    {
+        "image": "images/manipur.jpg",
+        "name": "Manipur",
+        "page": "states/manipur.html",
+        "short": "Loktak Lake, rich dance traditions and scenic valleys.",
+        "slug": "manipur",
+        "type": "state"
+    },
+    {
+        "image": "images/meghalaya.jpg",
+        "name": "Meghalaya",
+        "page": "states/meghalaya.html",
+        "short": "Living root bridges, Cherrapunji rains and lush hillscapes.",
+        "slug": "meghalaya",
+        "type": "state"
+    },
+    {
+        "image": "images/mizoram.jpg",
+        "name": "Mizoram",
+        "page": "states/mizoram.html",
+        "short": "Hilly landscapes, tribal culture and serene lakes.",
+        "slug": "mizoram",
+        "type": "state"
+    },
+    {
+        "image": "images/nagaland.jpg",
+        "name": "Nagaland",
+        "page": "states/nagaland.html",
+        "short": "Tribal festivals like Hornbill, scenic hills and rich crafts.",
+        "slug": "nagaland",
+        "type": "state"
+    },
+    {
+        "image": "images/odisha.jpg",
+        "name": "Odisha",
+        "page": "states/odisha.html",
+        "short": "Konark Sun Temple, Puri beaches and Jagannath Rath Yatra.",
+        "slug": "odisha",
+        "type": "state"
+    },
+    {
+        "image": "images/punjab.jpg",
+        "name": "Punjab",
+        "page": "states/punjab.html",
+        "short": "Golden Temple, vibrant Bhangra dance and Punjabi cuisine.",
+        "slug": "punjab",
+        "type": "state"
+    },
+    {
+        "image": "images/rajasthan.jpg",
+        "name": "Rajasthan",
+        "page": "states/rajasthan.html",
+        "short": "Royal palaces, desert safaris, Pushkar Fair and colorful culture.",
+        "slug": "rajasthan",
+        "type": "state"
+    },
+    {
+        "image": "images/sikkim.jpg",
+        "name": "Sikkim",
+        "page": "states/sikkim.html",
+        "short": "Himalayan vistas, monasteries, and trekking near Kanchenjunga.",
+        "slug": "sikkim",
+        "type": "state"
+    },
+    {
+        "image": "images/tamil-nadu.jpg",
+        "name": "Tamil Nadu",
+        "page": "states/tamil-nadu.html",
+        "short": "Ancient temples (Madurai), hill stations (Ooty) and rich classical arts.",
+        "slug": "tamil-nadu",
+        "type": "state"
+    },
+    {
+        "image": "images/telangana.jpg",
+        "name": "Telangana",
+        "page": "states/telangana.html",
+        "short": "Hyderabad’s heritage, Charminar, and nearby waterfalls & forts.",
+        "slug": "telangana",
+        "type": "state"
+    },
+    {
+        "image": "images/tripura.jpg",
+        "name": "Tripura",
+        "page": "states/tripura.html",
+        "short": "Palaces, temples and lush northeastern landscapes.",
+        "slug": "tripura",
+        "type": "state"
+    },
+    {
+        "image": "images/uttar-pradesh.jpg",
+        "name": "Uttar Pradesh",
+        "page": "states/uttar-pradesh.html",
+        "short": "Taj Mahal, Varanasi ghats and rich Mughal-era heritage.",
+        "slug": "uttar-pradesh",
+        "type": "state"
+    },
+    {
+        "image": "images/uttarakhand.jpg",
+        "name": "Uttarakhand",
+        "page": "states/uttarakhand.html",
+        "short": "Himalayan temples, hill towns like Nainital and adventure tourism.",
+        "slug": "uttarakhand",
+        "type": "state"
+    },
+    {
+        "image": "images/west-bengal.jpg",
+        "name": "West Bengal",
+        "page": "states/west-bengal.html",
+        "short": "Kolkata culture, Darjeeling tea gardens and Sundarbans mangroves.",
+        "slug": "west-bengal",
+        "type": "state"
+    },
+    {
+        "image": "images/andaman-nicobar.jpg",
+        "name": "Andaman and Nicobar Islands",
+        "page": "uts/andaman-nicobar.html",
+        "short": "Turquoise waters, scuba diving and Nicobar islands’ beaches.",
+        "slug": "andaman-nicobar",
+        "type": "union-territory"
+    },
+    {
+        "image": "images/chandigarh.jpg",
+        "name": "Chandigarh",
+        "page": "uts/chandigarh.html",
+        "short": "Planned city by Le Corbusier with modern architecture & gardens.",
+        "slug": "chandigarh",
+        "type": "union-territory"
+    },
+    {
+        "image": "images/dadra-daman-diu.jpg",
+        "name": "Dadra and Nagar Haveli and Daman and Diu",
+        "page": "uts/dadra-daman-diu.html",
+        "short": "Coastal towns, tribal culture and quiet beaches.",
+        "slug": "dadra-daman-diu",
+        "type": "union-territory"
+    },
+    {
+        "image": "images/delhi.jpg",
+        "name": "Delhi (NCT)",
+        "page": "uts/delhi.html",
+        "short": "India’s capital — monuments, markets, food and cultural hubs.",
+        "slug": "delhi",
+        "type": "union-territory"
+    },
+    {
+        "image": "images/jammu-kashmir.jpg",
+        "name": "Jammu & Kashmir",
+        "page": "uts/jammu-kashmir.html",
+        "short": "Mountains, valleys, Dal Lake and rich Himalayan culture.",
+        "slug": "jammu-kashmir",
+        "type": "union-territory"
+    },
+    {
+        "image": "images/ladakh.jpg",
+        "name": "Ladakh",
+        "page": "uts/ladakh.html",
+        "short": "High-altitude deserts, monasteries and spectacular landscapes.",
+        "slug": "ladakh",
+        "type": "union-territory"
+    },
+    {
+        "image": "images/lakshadweep.jpg",
+        "name": "Lakshadweep",
+        "page": "uts/lakshadweep.html",
+        "short": "Coral atolls, pristine lagoons and marine life.",
+        "slug": "lakshadweep",
+        "type": "union-territory"
+    },
+    {
+        "image": "images/puducherry.jpg",
+        "name": "Puducherry",
+        "page": "uts/puducherry.html",
+        "short": "French Quarter, Auroville and coastal promenades.",
+        "slug": "puducherry",
+        "type": "union-territory"
+    }
+]

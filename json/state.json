@@ -1,0 +1,78 @@
+[
+  {
+    "id": "odisha",
+    "type": "state",
+    "name": "Odisha",
+    "image": "images/odisha.jpg",
+    "overview": "Odisha is home to ancient temples, tribal cultures, the Konark Sun Temple, Puri's Jagannath Rath Yatra and beautiful coastline.",
+    "top_festivals": [
+      {"name":"Rath Yatra (Puri)","short":"Grand chariot festival of Lord Jagannath; draws millions."},
+      {"name":"Durga Puja (Bhubaneswar/Kolkata-influence)","short":"Vibrant celebrations in cities and towns."},
+      {"name":"Chhau Dance Festival","short":"Masked dance tradition from eastern India."},
+      {"name":"Konark Dance Festival","short":"Classical dance festival near the Sun Temple."},
+      {"name":"Maha Shivratri (Cuttack)","short":"Large fairs and religious events."},
+      {"name":"Kalinga Mahotsav","short":"Cultural festival showcasing folk arts."},
+      {"name":"Bali Jatra","short":"Traditional trade fair in Cuttack marking maritime history."},
+      {"name":"Puri Beach Festival","short":"Music & cultural festival by the coast."},
+      {"name":"Dola Yatra","short":"Holi-like festivities in rural Odisha."},
+      {"name":"Sitalsasthi","short":"Traditional celebration of Shiva-Parvati marriage in Sambalpur."}
+    ],
+    "top_places": [
+      {"name":"Konark Sun Temple","short":"UNESCO World Heritage stone temple famous for chariot shape."},
+      {"name":"Puri (Jagannath Temple & Beach)","short":"Pilgrimage city with famous Rath Yatra."},
+      {"name":"Chilika Lake","short":"Largest coastal lagoon; bird-watching & Irrawaddy dolphins."},
+      {"name":"Bhubaneswar (Temple City)","short":"Ancient temples like Lingaraj."},
+      {"name":"Dhauli (Kalinga War site)","short":"Ashokan edicts and Shanti Stupa."},
+      {"name":"Cuttack (Silver Jewellery & Bali Jatra)","short":"Historic city with bazaars and riverfront."},
+      {"name":"Sambalpur (Hirakud Dam)","short":"Gateway to western Odisha and tribal culture."},
+      {"name":"Gopalpur-on-Sea","short":"Quiet beach town, colonial charm."},
+      {"name":"Hirapur Archaeological Park","short":"Buddhist sites and ruins."},
+      {"name":"Satkosia Tiger Reserve","short":"River gorge & wildlife safaris."}
+    ],
+    "places": [
+      "Konark Sun Temple",
+      "Jagannath Temple, Puri",
+      "Puri Beach",
+      "Chilika Lake (Nalabana Bird Sanctuary)",
+      "Bhubaneswar - Lingaraj Temple",
+      "Dhauli Peace Pagoda",
+      "Cuttack - Netaji Birthplace & markets",
+      "Sambalpur - Hirakud Dam",
+      "Gopalpur Beach",
+      "Satkosia Gorge",
+      "Pipili (Applique craft village)",
+      "Raghurajpur Artist Village",
+      "Similipal National Park",
+      "Daringbadi (Kashmir of Odisha)",
+      "Taptapani Hot Springs",
+      "Astarang (old temples)",
+      "Bhitarkanika National Park",
+      "Palei (tribal hamlets)",
+      "Baripada (Mayurbhanj Palace)",
+      "Udayagiri & Khandagiri Caves",
+      "Sonepur Mela (nearby)",
+      "Khandadhar Falls",
+      "Khiching (Buddhist remnants)",
+      "Bhitarkanika Mangroves",
+      "Gonasika (river origin site)",
+      "Kendrapara heritage sites",
+      "Paralakhemundi attractions",
+      "Kantilo (Sailash mata) ",
+      "Balasore beaches",
+      "Tales of ancient forts", 
+      "... (and so on up to hundreds — you can add ~800 place names here)"
+    ]
+  },
+
+  {
+    "id":"kerala",
+    "type":"state",
+    "name":"Kerala",
+    "image":"images/kerala.jpg",
+    "overview":"God's Own Country — backwaters, beaches, hill stations and rich cuisine.",
+    "top_festivals":[{"name":"Onam","short":"Harvest festival with grand sadhya."},{"name":"Vishu","short":"Malayali new year"}],
+    "top_places":[{"name":"Alleppey Backwaters","short":"Houseboat cruises"},{"name":"Munnar","short":"Tea gardens"}],
+    "places":["Alleppey","Munnar","Kochi","Kovalam","Thekkady","Varkala"]
+  }
+
+]

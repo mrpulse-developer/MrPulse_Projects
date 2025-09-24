@@ -1,0 +1,119 @@
+:root {
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --muted: #666;
+  --accent: #0b72ef;
+  --radius: 12px;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 20px;
+}
+
+/* Header row */
+.explore-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.explore-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.view-all-btn {
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.view-all-btn:active {
+  transform: translateY(1px);
+}
+
+/* Grid */
+.state-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* Card */
+.state-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 20, 30, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s;
+  display: flex;
+  flex-direction: column;
+}
+.state-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(15, 20, 30, 0.09);
+}
+
+.state-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+.card-body {
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.state-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.state-famous {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.card-tags {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: #f1f5ff;
+  color: var(--accent);
+}
+
+/* responsive */
+@media (max-width: 520px) {
+  .state-img {
+    height: 120px;
+  }
+  .container {
+    padding: 14px;
+  }
+  .explore-header h2 {
+    font-size: 18px;
+  }
+}

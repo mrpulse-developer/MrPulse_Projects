@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visit Bharat - BlogPage</title>
+
+    <!-- Font Awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/blog.css" />
+
+    <link rel="stylesheet" href="css/sub-nav-bar.css" />
+
+    <link rel="stylesheet" href="css/welcome-section.css" />
+
+    <link rel="stylesheet" href="css/hero-section.css" />
+
+    <link rel="stylesheet" href="css/featured-section.css" />
+
+    <link rel="stylesheet" href="css/festival-section.css" />
+
+    <link rel="stylesheet" href="css/tourist-section.css" />
+
+    <link rel="stylesheet" href="css/upcoming-section.css" />
+
+    <link rel="stylesheet" href="css/weakend-section.css" />
+
+    <link rel="stylesheet" href="css/state-section.css" />
+
+    <link rel="stylesheet" href="css/fedback-section.css" />
+
+    <link rel="stylesheet" href="css/footer-section.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="logo">
+        <a href="https://google.com" target="_blank">
+          <img src="image/header-logo-2.png" alt="header-logo" />
+        </a>
+      </div>
+      <!-- 🔍 Round Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search..." />
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#about">About Us</a></li>
+
+          <li><a href="#festival">Join Us</a></li>
+          <li><a href="#fedback">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Hamburger / Mobile Menu Button -->
+      <button class="menu-toggle" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Sub Navbar (Explore Categories) -->
+    <div class="sub-navbar">
+      <ul>
+        <!-- Upcoming Festivals -->
+        <li class="dropdown-parent">
+          <a href="#"
+            >Upcoming Festivals <i class="fa-solid fa-caret-down"></i
+          ></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">January 2025</a></li>
+            <li><a href="#">March 2025</a></li>
+            <li><a href="#">October 2025</a></li>
+            <li><a href="#">2026 Festivals</a></li>
+          </ul>
+        </li>
+
+        <!-- Picnic Weekend -->
+        <li class="dropdown-parent">
+          <a href="#">Picnic Weekend <i class="fa-solid fa-caret-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Hill Stations</a></li>
+            <li><a href="#">Beaches</a></li>
+            <li><a href="#">National Parks</a></li>
+          </ul>
+        </li>
+
+        <!-- Marriage Places -->
+        <li class="dropdown-parent">
+          <a href="#">Marriage Places <i class="fa-solid fa-caret-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Rajasthan Palaces</a></li>
+            <li><a href="#">Kerala Backwaters</a></li>
+            <li><a href="#">Goa Resorts</a></li>
+          </ul>
+        </li>
+
+        <!-- Adventure Trips -->
+        <li class="dropdown-parent">
+          <a href="#">Adventure Trips <i class="fa-solid fa-caret-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Trekking</a></li>
+            <li><a href="#">Rafting</a></li>
+            <li><a href="#">Wildlife Safari</a></li>
+          </ul>
+        </li>
+
+        <!-- Food & Culture -->
+        <li class="dropdown-parent">
+          <a href="#">Food & Culture <i class="fa-solid fa-caret-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Street Food</a></li>
+            <li><a href="#">Regional Dishes</a></li>
+            <li><a href="#">Dance & Music</a></li>
+          </ul>
+        </li>
+        <li class="dropdown-parent">
+          <a href="#">Destinations <i class="fa-solid fa-caret-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">North India</a></li>
+            <li><a href="#">South India</a></li>
+            <li><a href="#">Hill Stations</a></li>
+            <li><a href="#">Beaches</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+      <!-- SIMPLE WELCOME SECTION -->
+      <section class="welcome-section">
+        <div class="welcome-overlay"></div>
+        <div class="welcome-content">
+          <h1>Welcome to Incredible India</h1>
+          <p>
+            Life is short, time feels long — India makes every moment strong.
+            Explore more!
+          </p>
+          <a href="#destinations" class="explore-btn">Start Exploring</a>
+        </div>
+      </section>
+
+      <section class="hero-slider">
+        <!-- Left Info -->
+        <div class="hero-left">
+          <h1>Explore Incredible India</h1>
+          <p>Discover amazing destinations, culture, and experiences.</p>
+          <a href="#" class="subscribe-btn">Start Your Journey</a>
+        </div>
+
+        <!-- Right Slider -->
+        <div
+          class="hero-right image-slider"
+          aria-label="Travel Destination Slider"
+        >
+          <div class="slides">
+            <div class="slide-box">
+              <img src="image/hero-wallpaper-2.jpeg" alt="Taj Mahal" />
+            </div>
+            <div class="slide-box">
+              <img src="image/hero-wallpaper-3.jpeg" alt="Jaipur" />
+            </div>
+            <div class="slide-box">
+              <img src="image/hero-wallpaper-4.jpeg" alt="Kerala" />
+            </div>
+            <div class="slide-box">
+              <img src="image/hero-wallpaper-5.jpeg" alt="Goa" />
+            </div>
+          </div>
+
+          <!-- Caption overlay -->
+          <div class="caption">
+            <h3 id="caption-text">Taj Mahal</h3>
+          </div>
+
+          <!-- Dots -->
+          <div class="dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Destinations (updated for 8 Indian states) -->
+      <section class="featured-destinations section" id="blog">
+        <div class="section-header">
+          <div class="left">
+            <h2>Explore India</h2>
+            <p class="subtitle">
+              Top states for tourism, festivals & scenic views
+            </p>
+          </div>
+          <div class="right">
+            <a class="view-all-btn" href="all-states.html">
+              View all states
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="cards-container">
+          <!-- Rajasthan -->
+          <article class="destination-card">
+            <img src="image/rajastan.jpg" alt="Rajasthan" />
+            <div class="card-body">
+              <h3>Rajasthan</h3>
+              <p class="short">
+                Royal palaces, desert safaris in Jaisalmer, and colorful
+                festivals like Pushkar Fair and Desert Festival.
+              </p>
+              <a class="read-more" href="states/rajasthan.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Kerala -->
+          <article class="destination-card">
+            <img src="image/kerala.png" alt="Kerala" />
+            <div class="card-body">
+              <h3>Kerala</h3>
+              <p class="short">
+                Backwaters of Alleppey, hill stations in Munnar, and vibrant
+                boat races & Onam celebrations.
+              </p>
+              <a class="read-more" href="states/kerala.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Goa -->
+          <article class="destination-card">
+            <img src="image/goa.webp" alt="Goa" />
+            <div class="card-body">
+              <h3>Goa</h3>
+              <p class="short">
+                Sun-splashed beaches, nightlife, Portuguese heritage and lively
+                Carnival & music festivals.
+              </p>
+              <a class="read-more" href="states/goa.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Maharashtra -->
+          <article class="destination-card">
+            <img src="image/maharastra.jpg" alt="Maharashtra" />
+            <div class="card-body">
+              <h3>Maharashtra</h3>
+              <p class="short">
+                Gateway of India, Ajanta/Ellora caves, and grand Ganesh
+                Chaturthi celebrations across cities.
+              </p>
+              <a class="read-more" href="states/maharashtra.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Gujarat -->
+          <article class="destination-card">
+            <img src="image/Gujarat.jpg" alt="Gujarat" />
+            <div class="card-body">
+              <h3>Gujarat</h3>
+              <p class="short">
+                Rann of Kutch, vibrant Navratri garba festivals and rich
+                handicraft traditions.
+              </p>
+              <a class="read-more" href="states/gujarat.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- West Bengal -->
+          <article class="destination-card">
+            <img src="image/westbangle.jpg" alt="West Bengal" />
+            <div class="card-body">
+              <h3>West Bengal</h3>
+              <p class="short">
+                Kolkata's culture & Durga Puja, tea gardens of Darjeeling and
+                Sundarbans mangroves.
+              </p>
+              <a class="read-more" href="states/west-bengal.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Tamil Nadu -->
+          <article class="destination-card">
+            <img src="image/tamilnadu.jpg" alt="Tamil Nadu" />
+            <div class="card-body">
+              <h3>Tamil Nadu</h3>
+              <p class="short">
+                Temple architecture in Madurai & Thanjavur, hill stations like
+                Ooty and rich classical festivals.
+              </p>
+              <a class="read-more" href="states/tamil-nadu.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Uttar Pradesh -->
+          <article class="destination-card">
+            <img src="image/uttarpradesh.jpg" alt="Uttar Pradesh" />
+            <div class="card-body">
+              <h3>Uttar Pradesh</h3>
+              <p class="short">
+                Home to the Taj Mahal, Varanasi's ghats, and major festivals
+                like Kumbh Mela (when hosted).
+              </p>
+              <a class="read-more" href="states/uttar-pradesh.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Top Indian Festivals Section -->
+      <section class="festivals section">
+        <div class="section-header">
+          <div class="left">
+            <h2>Celebrate India</h2>
+            <p class="subtitle">
+              Top festivals that showcase India's culture & traditions
+            </p>
+          </div>
+          <div class="right">
+            <a class="view-all-btn" href="all-festivals.html">
+              View all festivals <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="cards-container">
+          <!-- Diwali -->
+          <article class="festival-card">
+            <img src="image/varanasi-depavali.avif" alt="Diwali Festival" />
+            <div class="card-body">
+              <h3>Diwali</h3>
+              <p class="short">
+                Festival of Lights celebrated across India with diyas,
+                fireworks, sweets, and family gatherings.
+              </p>
+              <a class="read-more" href="festivals/diwali.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Holi -->
+          <article class="festival-card">
+            <img src="image/holi-mathura.jpg" alt="Holi Festival" />
+            <div class="card-body">
+              <h3>Holi</h3>
+              <p class="short">
+                Known as the festival of colors, Holi marks the victory of good
+                over evil with vibrant celebrations.
+              </p>
+              <a class="read-more" href="festivals/holi.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Durga Puja -->
+          <article class="festival-card">
+            <img
+              src="image/kolkata-durgapooja.webp"
+              alt="Durga Puja Festival"
+            />
+            <div class="card-body">
+              <h3>Durga Puja</h3>
+              <p class="short">
+                A grand celebration in West Bengal with pandals, cultural
+                events, and devotion to Goddess Durga.
+              </p>
+              <a class="read-more" href="festivals/durga-puja.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Navratri -->
+          <article class="festival-card">
+            <img src="image/varanasi-depavali.avif" alt="Navratri Festival" />
+            <div class="card-body">
+              <h3>Navratri</h3>
+              <p class="short">
+                Nine nights of dance, devotion, and garba across Gujarat & India
+                celebrating Goddess Durga.
+              </p>
+              <a class="read-more" href="festivals/navratri.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Pongal -->
+          <article class="festival-card">
+            <img src="image/pongal-tamilnadu.jpg" alt="Pongal Festival" />
+            <div class="card-body">
+              <h3>Pongal</h3>
+              <p class="short">
+                Harvest festival of Tamil Nadu, celebrated with traditional
+                dishes, kolams, and thanksgiving rituals.
+              </p>
+              <a class="read-more" href="festivals/pongal.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Onam -->
+          <article class="festival-card">
+            <img src="image/onam-kerala.webp" alt="Onam Festival" />
+            <div class="card-body">
+              <h3>Onam</h3>
+              <p class="short">
+                Kerala's biggest festival with boat races, flower carpets,
+                cultural dances, and the grand Onam Sadhya.
+              </p>
+              <a class="read-more" href="festivals/onam.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Baisakhi -->
+          <article class="festival-card">
+            <img src="image/baishakhi.webp" alt="Baisakhi Festival" />
+            <div class="card-body">
+              <h3>Baisakhi</h3>
+              <p class="short">
+                Harvest festival of Punjab with bhangra, fairs, and the spirit
+                of community celebration.
+              </p>
+              <a class="read-more" href="festivals/baisakhi.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Ganesh Chaturthi -->
+          <article class="festival-card">
+            <img src="image/mumbail-ganesh-pooja.avif" alt="Ganesh Chaturthi" />
+            <div class="card-body">
+              <h3>Ganesh Chaturthi</h3>
+              <p class="short">
+                Maharashtra’s biggest festival with decorated pandals, visarjan
+                processions, and cultural programs.
+              </p>
+              <a class="read-more" href="festivals/ganesh-chaturthi.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Best Tourist Places Section -->
+      <section class="tourist-places section">
+        <div class="section-header">
+          <div class="left">
+            <h2>India's Best Tourist Places</h2>
+            <p class="subtitle">
+              Iconic monuments & wonders every traveler must visit
+            </p>
+          </div>
+          <div class="right">
+            <a class="view-all-btn" href="all-places.html">
+              View all places <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="cards-container">
+          <!-- Taj Mahal -->
+          <article class="place-card">
+            <img src="image/hero-wallpaper-8.jpeg" alt="Taj Mahal" />
+            <div class="card-body">
+              <h3>Taj Mahal, Agra</h3>
+              <p class="short">
+                A UNESCO World Heritage site and symbol of love, built in white
+                marble on the banks of Yamuna.
+              </p>
+              <a class="read-more" href="places/taj-mahal.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Golden Temple -->
+          <article class="place-card">
+            <img src="image/goldentemple.jpg" alt="Golden Temple" />
+            <div class="card-body">
+              <h3>Golden Temple, Amritsar</h3>
+              <p class="short">
+                The holiest Sikh shrine, famous for its golden dome, langar, and
+                serene Sarovar.
+              </p>
+              <a class="read-more" href="places/golden-temple.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Jaipur City Palace -->
+          <article class="place-card">
+            <img src="image/jaipurcity.jpg" alt="City Palace Jaipur" />
+            <div class="card-body">
+              <h3>City Palace, Jaipur</h3>
+              <p class="short">
+                A blend of Rajput & Mughal architecture, with museums and
+                courtyards in the Pink City.
+              </p>
+              <a class="read-more" href="places/jaipur-palace.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Ajanta & Ellora -->
+          <article class="place-card">
+            <img src="image/ajanta-elora.jpg" alt="Ajanta Ellora Caves" />
+            <div class="card-body">
+              <h3>Ajanta & Ellora, Maharashtra</h3>
+              <p class="short">
+                Rock-cut caves with Buddhist, Jain & Hindu art, renowned for
+                murals and sculptures.
+              </p>
+              <a class="read-more" href="places/ajanta-ellora.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Varanasi Ghats -->
+          <article class="place-card">
+            <img src="image/varanasi.jpg" alt="Varanasi Ghats" />
+            <div class="card-body">
+              <h3>Varanasi Ghats</h3>
+              <p class="short">
+                The spiritual heart of India, with evening Ganga Aarti and
+                centuries-old temples by the river.
+              </p>
+              <a class="read-more" href="places/varanasi.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Hampi -->
+          <article class="place-card">
+            <img src="image/hampitour.jpg" alt="Hampi Karnataka" />
+            <div class="card-body">
+              <h3>Hampi, Karnataka</h3>
+              <p class="short">
+                Ruins of the Vijayanagara Empire, dotted with temples,
+                monuments, and boulder landscapes.
+              </p>
+              <a class="read-more" href="places/hampi.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Khajuraho Temples -->
+          <article class="place-card">
+            <img src="image/khajuraho-fi.webp" alt="Khajuraho Temples" />
+            <div class="card-body">
+              <h3>Khajuraho Temples</h3>
+              <p class="short">
+                Famous for intricate sculptures and Nagara-style architecture, a
+                UNESCO heritage site.
+              </p>
+              <a class="read-more" href="places/khajuraho.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Mysore Palace -->
+          <article class="place-card">
+            <img src="image/Mysuru-Palace-banner-1920_1100.jpg" alt="Mysore Palace" />
+            <div class="card-body">
+              <h3>Mysore Palace, Karnataka</h3>
+              <p class="short">
+                An Indo-Saracenic marvel lit up with thousands of bulbs during
+                Dussehra celebrations.
+              </p>
+              <a class="read-more" href="places/mysore-palace.html"
+                >Read more <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Upcoming Festivals -->
+      <section class="festivals-section section" id="festival">
+        <h2>Upcoming Festivals</h2>
+        <div class="festivals-container">
+          <div class="festival-card">
+            <img src="image/varanasi-depavali.avif" alt="Diwali in Varanasi" />
+            <h3>Diwali</h3>
+            <p>Celebrate the festival of lights in Varanasi along the ghats.</p>
+            <span class="festival-info">Varanasi • November 2025</span>
+          </div>
+          <div class="festival-card">
+            <img src="image/holi-mathura.jpg" alt="Holi in Mathura" />
+            <h3>Holi</h3>
+            <p>
+              Experience the colorful festival of Holi in Mathura & Vrindavan.
+            </p>
+            <span class="festival-info">Mathura • March 2025</span>
+          </div>
+          <div class="festival-card">
+            <img
+              src="image/kolkata-durgapooja.webp"
+              alt="Durga Puja in Kolkata"
+            />
+            <h3>Durga Puja</h3>
+            <p>Witness grand pandals and cultural celebrations in Kolkata.</p>
+            <span class="festival-info">Kolkata • October 2025</span>
+          </div>
+          <div class="festival-card">
+            <img src="image/pongal-tamilnadu.jpg" alt="Pongal in Tamil Nadu" />
+            <h3>Pongal</h3>
+            <p>
+              Traditional harvest festival celebrated in Tamil Nadu villages.
+            </p>
+            <span class="festival-info">Tamil Nadu • January 2025</span>
+          </div>
+          <div class="festival-card">
+            <img
+              src="image/pushakar-rajastan.jpg"
+              alt="Pushkar Camel Fair in Rajasthan"
+            />
+            <h3>Pushkar Camel Fair</h3>
+            <p>A vibrant fair with camels, cultural shows and desert vibes.</p>
+            <span class="festival-info">Rajasthan • November 2025</span>
+          </div>
+          <div class="festival-card">
+            <img
+              src="image/mumbail-ganesh-pooja.avif"
+              alt="Ganesh Chaturthi in Mumbai"
+            />
+            <h3>Ganesh Chaturthi</h3>
+            <p>Experience grand visarjans and devotion in Mumbai streets.</p>
+            <span class="festival-info">Mumbai • September 2025</span>
+          </div>
+          <div class="festival-card">
+            <img src="image/bihu-asam.webp" alt="Bihu in Assam" />
+            <h3>Bihu</h3>
+            <p>A traditional Assamese festival with music, dance and food.</p>
+            <span class="festival-info">Assam • April 2025</span>
+          </div>
+          <div class="festival-card">
+            <img src="image/onam-kerala.webp" alt="Onam in Kerala" />
+            <h3>Onam</h3>
+            <p>
+              Celebrate Kerala’s harvest festival with boat races and feasts.
+            </p>
+            <span class="festival-info">Kerala • August 2025</span>
+          </div>
+          <div class="festival-card">
+            <img
+              src="image/hemis-festival-3.jpg"
+              alt="Hemis Festival in Ladakh"
+            />
+            <h3>Hemis Festival</h3>
+            <p>
+              A colorful Buddhist festival with mask dances and rituals in
+              Ladakh.
+            </p>
+            <span class="festival-info">Ladakh • July 2025</span>
+          </div>
+          <div class="festival-card">
+            <img src="image/rathayatra.avif" alt="Rath Yatra in Puri" />
+            <h3>Rath Yatra</h3>
+            <p>
+              Witness the grand chariot procession of Lord Jagannath in Puri.
+            </p>
+            <span class="festival-info">Odisha • June 2025</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PICNIC & WEEKEND GETAWAYS -->
+      <section class="weekend-section">
+        <h2 class="section-title">Picnic & Weekend Getaways</h2>
+        <p class="section-subtitle">
+          Perfect short escapes for family, friends, and solo trips.
+        </p>
+
+        <div class="weekend-grid">
+          <!-- Card 1 -->
+          <div class="weekend-card">
+            <img src="image/lonaval-mumbai.png" alt="Lonavala Hills" />
+            <div class="weekend-info">
+              <h3>Lonavala Hills</h3>
+              <p>
+                Famous for greenery, waterfalls & easy weekend trip from Mumbai
+                & Pune.
+              </p>
+              <a href="#" class="explore-btn">Explore</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="weekend-card">
+            <img src="image/Delhi-to-Nainital-Taxi.jpg" alt="Nainital Lake" />
+            <div class="weekend-info">
+              <h3>Nainital Lake</h3>
+              <p>
+                Enjoy boating, cold weather & peaceful weekends near Delhi NCR.
+              </p>
+              <a href="#" class="explore-btn">Explore</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="weekend-card">
+            <img src="image/ooty-hill-tamilnadu.webp" alt="Ooty Hills" />
+            <div class="weekend-info">
+              <h3>Ooty Hills</h3>
+              <p>
+                Beautiful hill station in Tamil Nadu, great for 2–3 day trips.
+              </p>
+              <a href="#" class="explore-btn">Explore</a>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="weekend-card">
+            <img src="image/allepy-kerala.jpg" alt="Alleppey Backwaters" />
+            <div class="weekend-info">
+              <h3>Alleppey Backwaters</h3>
+              <p>
+                Kerala’s houseboat experience – relaxing weekend with nature.
+              </p>
+              <a href="#" class="explore-btn">Explore</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Feedback Section -->
+      <section class="customer-feedback section" id="about">
+        <h2><i class="fas fa-star"></i> What Our Visitors Say</h2>
+        <p class="feedback-intro">
+          Here’s what travelers experienced with Incredible India!
+        </p>
+
+        <div class="feedback-container">
+          <!-- Feedback Card 1 -->
+          <div class="feedback-card">
+            <img
+              src="https://i.pravatar.cc/100?img=12"
+              alt="User"
+              class="user-img"
+            />
+            <h3>Rahul Sharma</h3>
+            <div class="stars">★★★★☆</div>
+            <p>
+              "The trip to Rajasthan was unforgettable. The culture, forts, and
+              desert safari were amazing. Highly recommended!"
+            </p>
+          </div>
+
+          <!-- Feedback Card 2 -->
+          <div class="feedback-card">
+            <img
+              src="https://i.pravatar.cc/100?img=32"
+              alt="User"
+              class="user-img"
+            />
+            <h3>Ananya Verma</h3>
+            <div class="stars">★★★★★</div>
+            <p>
+              "Kerala’s backwaters and food were just out of this world. I can’t
+              wait to visit again with my family."
+            </p>
+          </div>
+
+          <!-- Feedback Card 3 -->
+          <div class="feedback-card">
+            <img
+              src="https://i.pravatar.cc/100?img=56"
+              alt="User"
+              class="user-img"
+            />
+            <h3>Rohit Mehta</h3>
+            <div class="stars">★★★★☆</div>
+            <p>
+              "Goa beaches are paradise! The nightlife and food added to the
+              amazing vibes. Best travel experience so far."
+            </p>
+          </div>
+
+          <!-- Feedback Card 4 -->
+          <div class="feedback-card">
+            <img
+              src="https://i.pravatar.cc/100?img=45"
+              alt="User"
+              class="user-img"
+            />
+            <h3>Priya Singh</h3>
+            <div class="stars">★★★★★</div>
+            <p>
+              "Kashmir truly is heaven on earth. The snow, the valleys, and the
+              warm hospitality made it magical."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback Section -->
+      <section class="feedback-section section" id="fedback">
+        <div class="feedback-header">
+          <h2><i class="fas fa-comments"></i> Share Your Feedback</h2>
+          <p>We’d love to hear your thoughts! Leave a comment below.</p>
+        </div>
+
+        <form class="feedback-form">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" required />
+          </div>
+          <div class="form-group">
+            <textarea
+              placeholder="Write your feedback..."
+              rows="5"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Feedback
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- About Section -->
+        <div class="footer-about">
+          <h2>Incredible India</h2>
+          <p>
+            India is not just a country, it's a vibrant journey filled with
+            culture, heritage, festivals, and mesmerizing landscapes. Explore
+            the unseen beauty of our states and dive into the diversity of
+            traditions.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">🏠 Home</a></li>
+            <li><a href="#">🗺 Destinations</a></li>
+            <li><a href="#">🎉 Festivals</a></li>
+            <li><a href="#">📖 Blog</a></li>
+            <li><a href="#">📞 Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Top Destinations -->
+        <div class="footer-destinations">
+          <h3>Top Destinations</h3>
+          <ul>
+            <li><a href="#">🏔 Kashmir</a></li>
+            <li><a href="#">🏖 Goa</a></li>
+            <li><a href="#">🏯 Rajasthan</a></li>
+            <li><a href="#">🌴 Kerala</a></li>
+            <li><a href="#">⛰ Manali</a></li>
+          </ul>
+        </div>
+
+        <!-- Popular Festivals -->
+        <div class="footer-festivals">
+          <h3>Popular Festivals</h3>
+          <ul>
+            <li><a href="#">🎆 Diwali</a></li>
+            <li><a href="#">🎨 Holi</a></li>
+            <li><a href="#">🎭 Durga Puja</a></li>
+            <li><a href="#">🌕 Onam</a></li>
+            <li><a href="#">🕉 Ganesh Chaturthi</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-newsletter">
+          <h3>Subscribe</h3>
+          <p>Get the latest travel updates, blogs & festival news.</p>
+          <form>
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <p>© 2025 Incredible India | All Rights Reserved</p>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/hero-section.js"></script>
+    <script src="js/state-section.js"></script>
+  </body>
+</html>

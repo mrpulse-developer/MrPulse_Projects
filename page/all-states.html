@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>All Indian States & UTs — Incredible India</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root{
+      --bg:#f7f8fb; --card:#fff; --accent:#ff5722; --muted:#666;
+    }
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#222;}
+    .container{max-width:1200px;margin:40px auto;padding:0 16px;}
+
+    /* header */
+    .top-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+    .top-left h1{margin:0;font-size:1.6rem}
+    .top-left p{margin:4px 0 0;color:var(--muted);font-size:0.95rem}
+    .top-right{display:flex;gap:10px;align-items:center}
+    .view-all-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid #e6e6e6;background:#fff;color:var(--accent);text-decoration:none;font-weight:600}
+    .view-all-btn:hover{background:var(--accent);color:#fff}
+
+    /* search */
+    .controls{display:flex;gap:12px;align-items:center;margin:18px 0 26px;flex-wrap:wrap}
+    .search{flex:1;min-width:200px;display:flex;align-items:center;background:#fff;padding:8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+    .search input{border:0;outline:0;padding:8px;font-size:0.95rem;width:100%}
+    .filter{display:flex;gap:8px}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(15,15,15,0.04);display:flex;flex-direction:column;min-height:260px;transition:transform .14s,box-shadow .14s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(15,15,15,0.08)}
+    .card img{width:100%;height:150px;object-fit:cover;display:block}
+    .card-body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .card h3{margin:0;font-size:1.05rem}
+    .meta{font-size:0.9rem;color:var(--muted)}
+    .read-more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--accent);font-weight:600}
+
+    /* types pill */
+    .pill{display:inline-block;font-size:0.8rem;padding:4px 8px;border-radius:999px;border:1px solid #eee;background:#fff;color:var(--muted)}
+
+    /* empty / fallback */
+    .empty{padding:40px;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}.top-row{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-row">
+      <div class="top-left">
+        <h1>All Indian States & Union Territories</h1>
+        <p>Browse all 28 states and 8 union territories — short info, images and quick links.</p>
+      </div>
+      <div class="top-right">
+        <a class="view-all-btn" href="all-states.html"><i class="fas fa-map-marked-alt"></i> All locations</a>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <i class="fas fa-search" style="color:#999;margin-right:8px"></i>
+        <input id="q" type="search" placeholder="Search state or UT (e.g. Kerala, Goa, Delhi)..." />
+      </div>
+
+      <div class="filter">
+        <select id="typeFilter" aria-label="Filter type">
+          <option value="all">All (States & UTs)</option>
+          <option value="state">States</option>
+          <option value="union-territory">Union Territories</option>
+        </select>
+        <button id="resetBtn" title="Reset" style="padding:8px 12px;border-radius:8px;border:1px solid #e6e6e6;background:#fff;cursor:pointer">Reset</button>
+      </div>
+    </div>
+<a class="read-more" href="state.html?id=odisha">Visit Odisha <i class="fas fa-arrow-right"></i></a>
+
+    <div id="grid" class="grid" aria-live="polite">
+      <!-- cards injected here -->
+    </div>
+
+    <div id="empty" class="empty" style="display:none">No results found.</div>
+  </div>
+
+<script>
+  // Fetch and render states.json
+  const grid = document.getElementById('grid');
+  const qInput = document.getElementById('q');
+  const typeFilter = document.getElementById('typeFilter');
+  const resetBtn = document.getElementById('resetBtn');
+  const empty = document.getElementById('empty');
+
+  let items = [];
+
+  async function loadData(){
+    try {
+      const res = await fetch('states.json', {cache: 'no-store'});
+      if(!res.ok) throw new Error('Failed to load data');
+      items = await res.json();
+      render(items);
+    } catch (err) {
+      console.error(err);
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:20px;background:#fff;border-radius:8px;color:#900">Could not load data. Make sure <code>states.json</code> is present.</div>';
+    }
+  }
+
+  function createCard(item){
+    const imgSrc = item.image && item.image.length ? item.image : `https://via.placeholder.com/600x350?text=${encodeURIComponent(item.name)}`;
+    const aPage = item.page || '#';
+    const typeLabel = item.type === 'union-territory' ? 'UT' : 'State';
+
+    const div = document.createElement('article');
+    div.className = 'card';
+    div.innerHTML = `
+      <img loading="lazy" src="${imgSrc}" alt="${item.name}">
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3>${item.name}</h3>
+          <span class="pill">${typeLabel}</span>
+        </div>
+        <p class="meta">${item.short || ''}</p>
+        <a class="read-more" href="${aPage}">Read more <i class="fas fa-arrow-right"></i></a>
+      </div>
+    `;
+    return div;
+  }
+
+  function render(list){
+    grid.innerHTML = '';
+    if(!list || list.length === 0){
+      empty.style.display = 'block';
+      return;
+    } else {
+      empty.style.display = 'none';
+    }
+    const frag = document.createDocumentFragment();
+    list.forEach(item => frag.appendChild(createCard(item)));
+    grid.appendChild(frag);
+  }
+
+  function applyFilters(){
+    const q = qInput.value.trim().toLowerCase();
+    const type = typeFilter.value;
+    const filtered = items.filter(it => {
+      const matchesType = type === 'all' ? true : it.type === type;
+      const matchesQ = q === '' ? true : (it.name.toLowerCase().includes(q) || (it.short && it.short.toLowerCase().includes(q)));
+      return matchesType && matchesQ;
+    });
+    render(filtered);
+  }
+
+  qInput.addEventListener('input', () => applyFilters());
+  typeFilter.addEventListener('change', () => applyFilters());
+  resetBtn.addEventListener('click', () => { qInput.value=''; typeFilter.value='all'; applyFilters(); });
+
+  // initial load
+  loadData();
+</script>
+
+</body>
+</html>

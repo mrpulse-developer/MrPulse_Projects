@@ -1,0 +1,145 @@
+/* User already given fedback */
+.customer-feedback {
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.customer-feedback h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.customer-feedback .feedback-intro {
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.feedback-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feedback-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-5px);
+}
+
+.user-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  object-fit: cover;
+}
+
+.feedback-card h3 {
+  margin: 10px 0;
+  font-size: 1.1rem;
+  color: #222;
+}
+
+.stars {
+  color: #ff9800;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.feedback-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .feedback-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .feedback-container {
+    grid-template-columns: 1fr;
+  }
+}
+ 
+
+/* User give fedback section */
+
+
+.feedback-section {
+  padding: 60px 20px;
+  background: #f4f9ff;
+  text-align: center;
+}
+
+.feedback-header h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.feedback-header p {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.feedback-form {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  border-color: #ff5722;
+  outline: none;
+}
+
+.submit-btn {
+  background: #ff5722;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: #e64a19;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .feedback-form {
+    padding: 0 10px;
+  }
+}
